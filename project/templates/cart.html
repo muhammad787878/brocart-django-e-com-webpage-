@@ -1,0 +1,17 @@
+{% extends 'blank_layout.html' %}
+
+
+
+   {% block content %}
+    <!-- Feadtued Categories -->
+{% if messages %}
+
+   {% for message in messages %}
+   <li class="mm {{ message.tags }}" id="mm">{{ message }}</li>
+   {% endfor %}
+
+{% else %}
+{% include 'cart_container.html' %}
+{% endif %}
+
+   {% endblock content %}

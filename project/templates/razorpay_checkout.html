@@ -1,0 +1,29 @@
+ {% load gettotal %}
+<form id="razorpay-form" action="{% url 'payment_success' %}" method="POST">
+  {% csrf_token %}
+  <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+  <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+  <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+  <button type="button" id="pay-button">Pay Now ₹{{ total }}</button>
+</form>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ payment.amount }}",
+    "currency": "INR",
+    "order_id": "{{ payment.id }}",
+    "handler": function (response){
+        document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+        document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+        document.getElementById('razorpay_signature').value = response.razorpay_signature;
+        document.getElementById('razorpay-form').submit();
+    }
+};
+var rzp1 = new Razorpay(options);
+document.getElementById('pay-button').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
